@@ -40,4 +40,9 @@ public class ModEffects {
     public static MobEffect VIRUS_IMMUNITY;
 
     public static MobEffect RECONSTRUCTION;
+    
+    public static MobEffect BRAINSTORMVIRUS;
+    public static MobEffect HEMOLYSIS;
+
+    
 }
