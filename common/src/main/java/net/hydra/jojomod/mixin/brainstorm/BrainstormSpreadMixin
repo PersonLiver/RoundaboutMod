@@ -23,7 +23,7 @@ public abstract class BrainstormSpreadMixin {
             return;
         }
         if (source.getEntity() instanceof LivingEntity attacker) {
-            if (((StandUser) attacker).roundabout$getStandPowers() instanceof PowersHeyYa powers) {
+            if (((StandUser) attacker).roundabout$getStandPowers() instanceof PowersBrainstorm powers) {
                 powers.trySpreadBrainstorm(victim, source);
             }
         }
