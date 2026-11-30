@@ -1,4 +1,4 @@
-package net.hydra.jojomod.mixin.BrainstormSpread;
+package net.hydra.jojomod.mixin.brainstorm;
 
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.stand.powers.PowersHeyYa;
