@@ -1,1 +1,5 @@
-
+{
+  "message_id": "hemolysis",
+  "scaling": "never",
+  "exhaustion": 0.1
+}
