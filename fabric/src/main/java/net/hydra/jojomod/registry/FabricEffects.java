@@ -76,7 +76,13 @@ public class FabricEffects extends MobEffect{
             register("distortion_virus", new FabricEffects(MobEffectCategory.HARMFUL, 10824365));
     public static final MobEffect VIRUS_IMMUNITY =
             register("virus_immunity", new FabricEffects(MobEffectCategory.BENEFICIAL, 10824365));
+    
+    public static final MobEffect BRAINSTORM_VIRUS =
+            register("brainstorm_virus", new FabricEffects(MobEffectCategory.HARMFUL, 12324365));
+    
     public static final MobEffect RECONSTRUCTION = register("reconstruction", new ReconstructionEffect());
+
+    
 
     protected FabricEffects(MobEffectCategory mobEffectCategory, int i) {
         super(mobEffectCategory, i);
