@@ -3,11 +3,9 @@ package net.hydra.jojomod.stand.powers;
 import com.google.common.collect.Lists;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IMob;
-import net.hydra.jojomod.block.MiningAlertBlock;
 import net.hydra.jojomod.block.ModBlocks;
 import net.hydra.jojomod.client.ClientNetworking;
 import net.hydra.jojomod.client.StandIcons;
-import net.hydra.jojomod.entity.KingCrimsonCloneEntity;
 import net.hydra.jojomod.event.AbilityIconInstance;
 import net.hydra.jojomod.event.index.PowerIndex;
 import net.hydra.jojomod.event.index.SoundIndex;
@@ -32,8 +30,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.*;
 
-public class PowersHeyYa extends NewDashPreset {
-    public PowersHeyYa(LivingEntity self) {
+public class PowersBrainStorm extends NewDashPreset {
+    public PowersBrainstorm(LivingEntity self) {
         super(self);
     }
 
@@ -45,7 +43,7 @@ public class PowersHeyYa extends NewDashPreset {
 
     @Override
     public StandPowers generateStandPowers(LivingEntity entity) {
-        return new PowersHeyYa(entity);
+        return new PowersAchtungBaby(entity);
 
 
 
