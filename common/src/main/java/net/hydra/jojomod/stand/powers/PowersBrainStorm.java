@@ -29,7 +29,7 @@ import net.minecraft.world.entity.projectile.ThrownEgg;
 import java.util.List;
 
 public class PowersBrainstorm extends NewDashPreset {
-    public PowersAchtungBaby(LivingEntity self) {
+    public PowersBrainstorm(LivingEntity self) {
         super(self);
     }
 
