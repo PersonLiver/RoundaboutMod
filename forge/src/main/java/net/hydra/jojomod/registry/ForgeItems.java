@@ -892,6 +892,9 @@ public class ForgeItems {
     public static final RegistryObject<Item> MAX_STAND_DISC_PURPLE_HAZE = addToDiscTab(ITEMS.register("max_purple_haze_disc",
             () -> new MaxStandDiscItem(new Item.Properties().stacksTo(1), new PowersPurpleHaze(null))));
 
+    public static final RegistryObject<Item> STAND_DISC_BRAINSTORM = addToWIPTab(ITEMS.register("brainstorm_disc",
+            () -> new StandDiscItem(new Item.Properties().stacksTo(1), new PowersBrainstorm(null))));
+
  	public static final RegistryObject<Item> STAND_DISC_BAD_COMPANY = addToWIPTab(ITEMS.register("bad_company_disc",
             () -> new StandDiscItem(new Item.Properties().stacksTo(1), new PowersBadCompany(null))));
     public static final RegistryObject<Item> MAX_STAND_DISC_BAD_COMPANY = addToWIPTab(ITEMS.register("max_bad_company_disc",
