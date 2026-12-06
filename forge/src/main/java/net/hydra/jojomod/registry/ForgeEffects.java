@@ -112,6 +112,10 @@ public class ForgeEffects{
             POTION_EFFECTS.register("virus_immunity", () ->
                     new Effect(MobEffectCategory.BENEFICIAL, 10824365)
             );
+    public static final RegistryObject<MobEffect> BRAINSTORM_VIRUS =
+            POTION_EFFECTS.register("brainstorm_virus", () ->
+                    new Effect(MobEffectCategory.HARMFUL, 12224365)
+            );  
     public static final RegistryObject<MobEffect> IMPRINTING =
             POTION_EFFECTS.register("imprinting", () ->
                     new Effect(MobEffectCategory.NEUTRAL, 16134815)
