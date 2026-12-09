@@ -34,26 +34,26 @@ public class PowersBrainstorm extends NewDashPreset {
     }
 
 
-    private boolean brainstormSpread = false;
+    private boolean BrainstormSpread = false;
 
     private static final int TOGGLE_COOLDOWN = 2;
 
     private static final int BRAINSTORM_DURATION = 200;
 
     public boolean isBrainstormSpreadOn() {
-        return brainstormSpread;
+        return BrainstormSpread;
     }
 
     public void toggleBrainstormSpread() {
         if (this.onCooldown(PowerIndex.SKILL_1)) {
             return;
         }
-        brainstormSpread = !brainstormSpread;
+        BrainstormSpread = !BrainstormSpread;
 
         // placeholder sound, swap later
         playSoundIfPossible(self.level(), null, this.self.blockPosition(),
                 ModSounds.PURPLE_HAZE_SWITCH_POD_EVENT, SoundSource.PLAYERS,
-                1.0F, brainstormSpread ? 1.0F : 0.8F);
+                1.0F, BrainstormSpread ? 1.0F : 0.8F);
 
         saveDiscAndSync();
 
@@ -64,7 +64,7 @@ public class PowersBrainstorm extends NewDashPreset {
     }
 
     public void trySpreadBrainstorm(LivingEntity victim, DamageSource source) {
-        if (!brainstormSpread || self.level().isClientSide() || victim.is(self)) {
+        if (!BrainstormSpread || self.level().isClientSide() || victim.is(self)) {
             return;
         }
 
@@ -102,14 +102,14 @@ public class PowersBrainstorm extends NewDashPreset {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.putBoolean("brainstormSpread", brainstormSpread);
+        tag.putBoolean("BrainstormSpread", BrainstormSpread);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (tag.contains("brainstormSpread")) {
-            brainstormSpread = tag.getBoolean("brainstormSpread");
+        if (tag.contains("BrainstormSpread")) {
+            brainstormSpread = tag.getBoolean("BrainstormSpread");
         }
     }
 
@@ -141,12 +141,12 @@ public class PowersBrainstorm extends NewDashPreset {
     @Override
     /**Override to add disable config*/
     public boolean isStandEnabled() {
-        return ClientNetworking.getAppropriateConfig().heyYaSettings.enableHeyYa;
+        return ClientNetworking.getAppropriateConfig().BrainstormSettings.enableBrainstorm;
     }
 
     @Override
     public StandPowers generateStandPowers(LivingEntity entity) {
-        return new PowersHeyYa(entity);
+        return new PowersBrainstorm(entity);
     }
 
     public boolean canSummonStandAsEntity() {
