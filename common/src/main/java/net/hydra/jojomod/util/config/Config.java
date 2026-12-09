@@ -110,6 +110,8 @@ public class Config implements Cloneable {
     @NestedOption(group = "modded")
     public WhiteAlbumSettings whiteAlbumSettings;
     @NestedOption(group = "modded")
+    public BrainstormSettings brainstormSettings;
+    @NestedOption(group = "modded")
     public RattSettings rattSettings;
     @NestedOption(group = "modded")
     public AnubisSettings anubisSettings;
@@ -1780,6 +1782,11 @@ public class Config implements Cloneable {
         public Integer catchTheRainbowArmReturnCooldown;
         @IntOption(group = "inherit", value = 200, min = 0, max = 72000)
         public Integer catchTheRainbowFullDodgeCooldown;
+    }
+
+    public static class BrainstormSettings {
+        @BooleanOption(group = "inherit", value = true)
+        public Boolean enableBrainstorm;
     }
 
     public static class TimeStopSettings {
