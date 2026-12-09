@@ -968,6 +968,7 @@ public class FabricItems {
                         entries.accept(STAND_DISC_JJF);
                         entries.accept(MAX_STAND_DISC_JJF);
                         entries.accept(STAND_DISC_CATCH_THE_RAINBOW);
+                        entries.accept(STAND_DISC_BRAINSTORM);
 
                         entries.accept(STAND_DISC_SILVER_CHARIOT);
                         entries.accept(MAX_STAND_DISC_SILVER_CHARIOT);
