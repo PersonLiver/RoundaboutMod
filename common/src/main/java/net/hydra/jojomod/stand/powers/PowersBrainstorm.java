@@ -36,7 +36,7 @@ public class PowersBrainstorm extends NewDashPreset {
 
     private boolean brainstormSpread = false;
 
-    private static final int TOGGLE_COOLDOWN = 10;
+    private static final int TOGGLE_COOLDOWN = 2;
 
     private static final int BRAINSTORM_DURATION = 200;
 
