@@ -1,7 +1,7 @@
 package net.hydra.jojomod.mixin.brainstorm;
 
 import net.hydra.jojomod.event.powers.StandUser;
-import net.hydra.jojomod.stand.powers.PowersHeyYa;
+import net.hydra.jojomod.stand.powers.PowersBrainstorm;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
