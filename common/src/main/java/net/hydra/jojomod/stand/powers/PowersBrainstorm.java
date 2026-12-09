@@ -109,7 +109,7 @@ public class PowersBrainstorm extends NewDashPreset {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("BrainstormSpread")) {
-            brainstormSpread = tag.getBoolean("BrainstormSpread");
+            BrainstormSpread = tag.getBoolean("BrainstormSpread");
         }
     }
 
@@ -141,7 +141,7 @@ public class PowersBrainstorm extends NewDashPreset {
     @Override
     /**Override to add disable config*/
     public boolean isStandEnabled() {
-        return ClientNetworking.getAppropriateConfig().BrainstormSettings.enableBrainstorm;
+        return ClientNetworking.getAppropriateConfig().brainstormSettings.enableBrainstorm;
     }
 
     @Override
