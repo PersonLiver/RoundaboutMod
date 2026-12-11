@@ -34,14 +34,6 @@ public class PowersBrainstorm extends NewDashPreset {
         super(self);
     }
 
-    /* ---------------------------------------------------------------
-     * Move 1 (Z): toggle brain storm spread
-     *
-     * Naming in Roundabout: PowerIndex.SKILL_1 is the cooldown / HUD slot,
-     * PowerIndex.POWER_1 is the move id sent through tryPowerPacket and
-     * received in setPowerOther (PowersPurpleHaze and PowersCalifornia both do this).
-     * --------------------------------------------------------------- */
-
     private boolean BrainstormSpread = false;
 
     private static final int TOGGLE_COOLDOWN = 2;
@@ -69,17 +61,14 @@ public class PowersBrainstorm extends NewDashPreset {
             saveDiscAndSync();
             if (self instanceof ServerPlayer sp) {
                 S2CPacketUtil.sendCooldownSyncPacket(sp, PowerIndex.SKILL_1, TOGGLE_COOLDOWN);
-                // temporary feedback so you can see the toggle works; move to a lang key later
+                // temporary, for testing
                 sp.displayClientMessage(
                         Component.literal("Brainstorm spread: " + (BrainstormSpread ? "ON" : "OFF")), true);
             }
         }
     }
 
-    /**
-     * Spreads brain storm on melee, arrows and eggs. Only applies level 1 and never
-     * refreshes the timer: a victim that already has the virus is left alone.
-     */
+
     public void trySpreadBrainstorm(LivingEntity victim, DamageSource source) {
         if (!BrainstormSpread || self.level().isClientSide() || victim.is(self)) {
             return;
@@ -101,10 +90,7 @@ public class PowersBrainstorm extends NewDashPreset {
         victim.addEffect(new MobEffectInstance(ModEffects.BRAINSTORM_VIRUS, BRAINSTORM_DURATION, 0));
     }
 
-    /**
-     * Roundabout's built-in "you dealt damage" hook (PowersCalifornia uses the same one),
-     * so no mixin is needed. Return false to let the damage go through unchanged.
-     */
+
     public boolean interceptDamageDealtEvent(DamageSource source, float amount, LivingEntity target) {
         trySpreadBrainstorm(target, source);
         return false;
@@ -170,7 +156,7 @@ public class PowersBrainstorm extends NewDashPreset {
     }
 
     @Override
-    /**Override to add disable config*/
+
     public boolean isStandEnabled() {
         return ClientNetworking.getAppropriateConfig().brainstormSettings.enableBrainstorm;
     }
