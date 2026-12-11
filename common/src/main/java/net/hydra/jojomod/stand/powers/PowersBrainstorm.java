@@ -124,7 +124,7 @@ public class PowersBrainstorm extends NewDashPreset {
     public void powerActivate(PowerContext context) {
         switch (context) {
             case SKILL_1_NORMAL, SKILL_1_CROUCH -> {
-                this.tryPowerPacket(PowerIndex.POWER_1);
+                this.tryPowerPacket(PowerIndex.SKILL_1);
             }
             case SKILL_2_NORMAL, SKILL_2_CROUCH -> {
 
