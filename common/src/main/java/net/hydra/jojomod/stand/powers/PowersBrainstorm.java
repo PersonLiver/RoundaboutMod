@@ -84,7 +84,7 @@ public class PowersBrainstorm extends NewDashPreset {
     @Override
     public boolean setPowerOther(int move, int lastMove) {
         switch (move) {
-            case PowerIndex.POWER_1 -> {
+            case PowerIndex.SKILL_1 -> {
                 toggleBrainstormSpread();
             }
         }
