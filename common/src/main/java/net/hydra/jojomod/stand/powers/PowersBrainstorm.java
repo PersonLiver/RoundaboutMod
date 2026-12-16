@@ -40,6 +40,15 @@ public class PowersBrainstorm extends NewDashPreset {
 
     private static final int BRAINSTORM_DURATION = 200;
 
+    /** Temporary: shows why a hit did or didn't spread. Note to self, set to false when done. */
+    private static final boolean DEBUG = true;
+
+    private void debug(String msg) {
+        if (DEBUG && self instanceof ServerPlayer sp) {
+            sp.displayClientMessage(Component.literal("[brainstorm] " + msg), true);
+        }
+    }
+
     public boolean isBrainstormSpreadOn() {
         return BrainstormSpread;
     }
@@ -61,16 +70,22 @@ public class PowersBrainstorm extends NewDashPreset {
             saveDiscAndSync();
             if (self instanceof ServerPlayer sp) {
                 S2CPacketUtil.sendCooldownSyncPacket(sp, PowerIndex.SKILL_1, TOGGLE_COOLDOWN);
-                // temporary, for testing
+                // temporary feedback so you can see the toggle works; move to a lang key later
                 sp.displayClientMessage(
                         Component.literal("Brainstorm spread: " + (BrainstormSpread ? "ON" : "OFF")), true);
             }
         }
     }
 
-
+    /**
+     * This spreads brainstorm on melee, arrows and eggs (Still need to make it work on knifes). Only applies level 1
+     */
     public void trySpreadBrainstorm(LivingEntity victim, DamageSource source) {
-        if (!BrainstormSpread || self.level().isClientSide() || victim.is(self)) {
+        if (self.level().isClientSide() || victim.is(self)) {
+            return;
+        }
+        if (!BrainstormSpread) {
+            debug("hit seen, spread is OFF");
             return;
         }
         if (source.is(DamageTypes.THORNS)) {
@@ -81,18 +96,26 @@ public class PowersBrainstorm extends NewDashPreset {
         boolean melee = direct == self;
         boolean projectile = direct instanceof AbstractArrow || direct instanceof ThrownEgg;
         if (!melee && !projectile) {
+            debug("skipped, direct entity: " + direct);
             return;
         }
 
         if (victim.hasEffect(ModEffects.BRAINSTORM_VIRUS)) {
+            debug("already infected, not refreshing");
             return;
         }
-        victim.addEffect(new MobEffectInstance(ModEffects.BRAINSTORM_VIRUS, BRAINSTORM_DURATION, 0));
+        boolean applied = victim.addEffect(new MobEffectInstance(ModEffects.BRAINSTORM_VIRUS, BRAINSTORM_DURATION, 0));
+        debug("applied = " + applied);
     }
 
 
     public boolean interceptDamageDealtEvent(DamageSource source, float amount, LivingEntity target) {
         trySpreadBrainstorm(target, source);
+        return false;
+    }
+
+
+    public boolean interceptAttack() {
         return false;
     }
 
@@ -156,7 +179,7 @@ public class PowersBrainstorm extends NewDashPreset {
     }
 
     @Override
-
+    /**Override to add disable config*/
     public boolean isStandEnabled() {
         return ClientNetworking.getAppropriateConfig().brainstormSettings.enableBrainstorm;
     }
