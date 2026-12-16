@@ -125,5 +125,7 @@ public class FabricEffects extends MobEffect{
         ModEffects.SWAPPED = SWAPPED;
         ModEffects.FORTIFICATION = FORTIFICATION;
         ModEffects.RECONSTRUCTION = RECONSTRUCTION;
+        ModEffects.BRAINSTORM_VIRUS = BRAINSTORM_VIRUS;
+
     }
 }
