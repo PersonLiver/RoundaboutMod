@@ -27,14 +27,14 @@ import org.joml.Vector3f;
 
 
 public class HemolysisEffect extends MobEffect {
-    public static final int MAX_AMPLIFIER = 3;            // level IV
+    public static final int MAX_AMPLIFIER = 3;
     public static final int BLEED_AMPLIFIER = 2;          // level III and up keeps bleeding
     public static final int FIRST_INFECTION_DURATION = 200;
     public static final int REFRESH_DURATION = 300;
     public static final float PROJECTILE_BONUS_PER_LEVEL = 0.2F;
 
     private static final int PULSE_INTERVAL = 100;
-    private static final int PULSE_OFFSET = 40;            // pulses land at duration 140, 40, ...
+    private static final int PULSE_OFFSET = 40;            
     private static final double SPREAD_RADIUS = 3.5;
     private static final float PULSE_UPGRADE_CHANCE = 0.6F;
 
