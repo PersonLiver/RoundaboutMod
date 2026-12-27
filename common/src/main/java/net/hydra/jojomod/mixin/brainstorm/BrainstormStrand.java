@@ -17,8 +17,8 @@ import java.util.Map;
 
 
 public class BrainstormStrand {
-    public static final int LIFETIME = 2400;      // ticks, "a long time"
-    public static final int STEP_INTERVAL = 10;   // ticks per block moved, so 2 blocks/second
+    public static final int LIFETIME = 2400;
+    public static final int STEP_INTERVAL = 10;
     public static final int TRAIL_LENGTH = 8;
 
     private static final double SENSE_RANGE = 6.0;
@@ -44,7 +44,7 @@ public class BrainstormStrand {
         this.baseHeading = heading;
     }
 
-    /** Finds an air cell touching a surface at or near the given spot, or null. */
+
     public static BlockPos findStart(ServerLevel level, BlockPos around) {
         int[] offsets = {0, 1, -1, -2};
         for (int dy : offsets) {
@@ -56,7 +56,6 @@ public class BrainstormStrand {
         return null;
     }
 
-    /** Returns false when the strand is gone. */
     public boolean tick(ServerLevel level, LivingEntity owner) {
         age++;
         if (age > LIFETIME) {
@@ -99,7 +98,6 @@ public class BrainstormStrand {
             stuck = 0;
             return;
         }
-        // snake around: try one side, then the other
         Direction first = preferLeft ? baseHeading.getCounterClockWise() : baseHeading.getClockWise();
         Direction second = first.getOpposite();
         if (tryMove(level, first)) {
@@ -117,7 +115,6 @@ public class BrainstormStrand {
         }
     }
 
-    /** Move forward, or step down over an edge. */
     private boolean tryMove(ServerLevel level, Direction dir) {
         BlockPos fwd = pos.relative(dir);
         if (!passable(level, fwd)) {
@@ -172,7 +169,6 @@ public class BrainstormStrand {
     }
 
 
-    /** Periodically turn toward the nearest bleeding mob. */
     private void senseTarget(ServerLevel level, LivingEntity owner) {
         double cx = pos.getX() + 0.5;
         double cz = pos.getZ() + 0.5;
