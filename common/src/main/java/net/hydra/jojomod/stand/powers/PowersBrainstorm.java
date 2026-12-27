@@ -13,8 +13,11 @@ import net.hydra.jojomod.stand.powers.elements.PowerContext;
 import net.hydra.jojomod.stand.powers.presets.NewDashPreset;
 import net.hydra.jojomod.util.S2CPacketUtil;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -24,9 +27,10 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.ThrownEgg;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.Snowball;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class PowersBrainstorm extends NewDashPreset {
@@ -34,13 +38,15 @@ public class PowersBrainstorm extends NewDashPreset {
         super(self);
     }
 
+
+
     private boolean BrainstormSpread = false;
 
     private static final int TOGGLE_COOLDOWN = 2;
 
     private static final int BRAINSTORM_DURATION = 200;
 
-    /** Temporary: shows why a hit did or didn't spread. Note to self, set to false when done. */
+// Temporary: shows why a hit did or didn't spread. Note to self, set to false / remove when done.
     private static final boolean DEBUG = true;
 
     private void debug(String msg) {
@@ -77,9 +83,8 @@ public class PowersBrainstorm extends NewDashPreset {
         }
     }
 
-    /**
-     * This spreads brainstorm on melee, arrows and eggs (Still need to make it work on knifes). Only applies level 1
-     */
+    // Spreads brain storm on melee and on every projectile except snowballs (arrows, eggs, tridents, knives and most other stuff that I am prob forgetting about). Only gives the first level of hemolysis and doesnot refresh the effect timer.
+
     public void trySpreadBrainstorm(LivingEntity victim, DamageSource source) {
         if (self.level().isClientSide() || victim.is(self)) {
             return;
@@ -94,12 +99,16 @@ public class PowersBrainstorm extends NewDashPreset {
 
         Entity direct = source.getDirectEntity();
         boolean melee = direct == self;
-        boolean projectile = direct instanceof AbstractArrow || direct instanceof ThrownEgg;
+        boolean projectile = direct instanceof Projectile && !(direct instanceof Snowball);
         if (!melee && !projectile) {
             debug("skipped, direct entity: " + direct);
             return;
         }
 
+        if (!HemolysisEffect.canBleed(victim)) {
+            debug("target can't bleed");
+            return;
+        }
         if (victim.hasEffect(ModEffects.BRAINSTORM_VIRUS)) {
             debug("already infected, not refreshing");
             return;
@@ -108,16 +117,67 @@ public class PowersBrainstorm extends NewDashPreset {
         debug("applied = " + applied);
     }
 
-
     public boolean interceptDamageDealtEvent(DamageSource source, float amount, LivingEntity target) {
         trySpreadBrainstorm(target, source);
         return false;
     }
 
-
     public boolean interceptAttack() {
         return false;
     }
+
+ 
+
+    private static final int SPREAD_COOLDOWN = 100;
+    private static final int MAX_STRANDS = 3;
+
+    private final List<BrainstormStrand> strands = new ArrayList<>();
+
+    public void spreadVirus() {
+        if (self.level().isClientSide() || !(self.level() instanceof ServerLevel sl)) {
+            return;
+        }
+        if (this.onCooldown(PowerIndex.SKILL_2)) {
+            return;
+        }
+
+        Direction heading = self.getDirection();
+        BlockPos start = BrainstormStrand.findStart(sl, self.blockPosition().relative(heading));
+        if (start == null) {
+            debug("no surface in front to spread on");
+            return;
+        }
+
+        strands.add(new BrainstormStrand(start, heading));
+        while (strands.size() > MAX_STRANDS) {
+            strands.remove(0).fizzle(sl); // If anyone is using this code as info for a stand, this if for getting rid of the oldest virus strand / it disappears
+        }
+
+        // placeholder sound, swap later
+        playSoundIfPossible(self.level(), null, this.self.blockPosition(),
+                ModSounds.PURPLE_HAZE_SPIT_EVENT, SoundSource.PLAYERS, 1.0F, 0.7F);
+
+        this.setCooldown(PowerIndex.SKILL_2, SPREAD_COOLDOWN);
+        if (self instanceof ServerPlayer sp) {
+            S2CPacketUtil.sendCooldownSyncPacket(sp, PowerIndex.SKILL_2, SPREAD_COOLDOWN);
+        }
+    }
+
+    private void tickStrands() {
+        if (strands.isEmpty() || !(self.level() instanceof ServerLevel sl)) {
+            return;
+        }
+        strands.removeIf(strand -> !strand.tick(sl, self));
+    }
+
+    @Override
+    public void tickPower() {
+        super.tickPower();
+        if (!self.level().isClientSide()) {
+            tickStrands();
+        }
+    }
+
 
     @Override
     public boolean setPowerOther(int move, int lastMove) {
@@ -125,13 +185,16 @@ public class PowersBrainstorm extends NewDashPreset {
             case PowerIndex.POWER_1 -> {
                 toggleBrainstormSpread();
             }
+            case PowerIndex.POWER_2 -> {
+                spreadVirus();
+            }
         }
         return super.setPowerOther(move, lastMove);
     }
 
     @Override
     public boolean isServerControlledCooldown(byte num) {
-        if (num == PowerIndex.SKILL_1) {
+        if (num == PowerIndex.SKILL_1 || num == PowerIndex.SKILL_2) {
             return true;
         }
         return super.isServerControlledCooldown(num);
@@ -154,8 +217,9 @@ public class PowersBrainstorm extends NewDashPreset {
     @Override
     public void renderIcons(GuiGraphics context, int x, int y) {
         super.renderIcons(context, x, y);
-        // placeholder icon, note to self, DO NOT FORGET!!!
+        // placeholder icons, note to self, DO NOT FORGET!!!
         setSkillIcon(context, x, y, 1, StandIcons.DANGER_YAP, PowerIndex.SKILL_1);
+        setSkillIcon(context, x, y, 2, StandIcons.YAP_YAP, PowerIndex.SKILL_2);
     }
 
     @Override
@@ -167,7 +231,9 @@ public class PowersBrainstorm extends NewDashPreset {
                 }
             }
             case SKILL_2_NORMAL, SKILL_2_CROUCH -> {
-
+                if (!onCooldown(PowerIndex.SKILL_2)) {
+                    this.tryPowerPacket(PowerIndex.POWER_2);
+                }
             }
             case SKILL_3_NORMAL, SKILL_3_CROUCH -> {
 
