@@ -132,7 +132,6 @@ public class BrainstormStrand {
         return false;
     }
 
-    /** Wall in front: scale it. */
     private boolean tryClimb(ServerLevel level, Direction dir) {
         if (passable(level, pos.relative(dir))) {
             return false;
