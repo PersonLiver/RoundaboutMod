@@ -8,6 +8,8 @@ import net.hydra.jojomod.event.ModEffects;
 import net.hydra.jojomod.event.index.PowerIndex;
 import net.hydra.jojomod.event.index.SoundIndex;
 import net.hydra.jojomod.event.powers.StandPowers;
+import net.hydra.jojomod.mixin.brainstorm.BrainstormStrand;
+import net.hydra.jojomod.mixin.brainstorm.HemolysisEffect;
 import net.hydra.jojomod.sound.ModSounds;
 import net.hydra.jojomod.stand.powers.elements.PowerContext;
 import net.hydra.jojomod.stand.powers.presets.NewDashPreset;
@@ -46,7 +48,7 @@ public class PowersBrainstorm extends NewDashPreset {
 
     private static final int BRAINSTORM_DURATION = 200;
 
-// Temporary: shows why a hit did or didn't spread. Note to self, set to false / remove when done.
+// Temp stuff: shows why a hit did or didn't spread. Note to self, set to false / remove when done.
     private static final boolean DEBUG = true;
 
     private void debug(String msg) {
