@@ -1,4 +1,4 @@
-package net.hydra.jojomod.mixin.brainstorm;
+package net.hydra.jojomod.stand.powers;
 
 import net.hydra.jojomod.entity.corpses.FallenMob;
 import net.hydra.jojomod.entity.stand.StandEntity;
@@ -78,7 +78,7 @@ public class HemolysisEffect extends MobEffect {
     }
 
     private void pulse(ServerLevel level, LivingEntity entity, MobEffectInstance mine) {
-        // placeholder visual, swap for a small entity once the model exists
+        // placeholder visual, swap for a small entity once the model exists maybe?
         double ox = (level.random.nextDouble() - 0.5) * 1.6;
         double oz = (level.random.nextDouble() - 0.5) * 1.6;
         level.sendParticles(BLOOD, entity.getX() + ox, entity.getY() + 0.2, entity.getZ() + oz,
@@ -90,6 +90,7 @@ public class HemolysisEffect extends MobEffect {
                     Math.max(mine.getDuration(), REFRESH_DURATION), amp + 1));
         }
 
+        // passive spread to nearby mobs without hemolysis (players are only infected by direct hits as of rn)
         AABB area = entity.getBoundingBox().inflate(SPREAD_RADIUS);
         for (LivingEntity other : level.getEntitiesOfClass(LivingEntity.class, area)) {
             if (other == entity || other instanceof Player || !other.isAlive()
@@ -100,12 +101,7 @@ public class HemolysisEffect extends MobEffect {
         }
     }
 
-    /** Placeholder for the melted flesh pile. Replace with whatever Ratt uses. */
-    private void meltIntoFlesh(ServerLevel level, LivingEntity entity) {
-        level.sendParticles(ParticleTypes.CRIMSON_SPORE,
-                entity.getX(), entity.getY() + 0.3, entity.getZ(),
-                25, 0.4, 0.2, 0.4, 0.02);
-    }
+
 
     public static boolean canBleed(LivingEntity e) {
         if (e instanceof StandEntity || e instanceof FallenMob) {
@@ -119,18 +115,19 @@ public class HemolysisEffect extends MobEffect {
                 || e instanceof Vex || e instanceof Shulker || e instanceof ArmorStand);
     }
 
-    /** First infection only. Never refreshes (used by the Z toggle). */
     public static boolean infectIfAbsent(LivingEntity e) {
+        if (ModEffects.BRAINSTORM_VIRUS == null) {
+            return false; // not registered yet
+        }
         if (!canBleed(e) || e.hasEffect(ModEffects.BRAINSTORM_VIRUS)) {
             return false;
         }
         return e.addEffect(new MobEffectInstance(ModEffects.BRAINSTORM_VIRUS, FIRST_INFECTION_DURATION, 0));
     }
 
-    /** Infects, or raises the level by one and refreshes (used by strands). */
     public static void infectOrEscalate(LivingEntity e) {
-        if (!canBleed(e)) {
-            return;
+        if (ModEffects.BRAINSTORM_VIRUS == null || !canBleed(e)) {
+            return; // not registered yet, or can't bleed
         }
         MobEffectInstance cur = e.getEffect(ModEffects.BRAINSTORM_VIRUS);
         if (cur == null) {
