@@ -8,8 +8,6 @@ import net.hydra.jojomod.event.ModEffects;
 import net.hydra.jojomod.event.index.PowerIndex;
 import net.hydra.jojomod.event.index.SoundIndex;
 import net.hydra.jojomod.event.powers.StandPowers;
-import net.hydra.jojomod.mixin.brainstorm.BrainstormStrand;
-import net.hydra.jojomod.mixin.brainstorm.HemolysisEffect;
 import net.hydra.jojomod.sound.ModSounds;
 import net.hydra.jojomod.stand.powers.elements.PowerContext;
 import net.hydra.jojomod.stand.powers.presets.NewDashPreset;
@@ -48,7 +46,6 @@ public class PowersBrainstorm extends NewDashPreset {
 
     private static final int BRAINSTORM_DURATION = 200;
 
-// Temp stuff: shows why a hit did or didn't spread. Note to self, set to false / remove when done.
     private static final boolean DEBUG = true;
 
     private void debug(String msg) {
@@ -78,17 +75,19 @@ public class PowersBrainstorm extends NewDashPreset {
             saveDiscAndSync();
             if (self instanceof ServerPlayer sp) {
                 S2CPacketUtil.sendCooldownSyncPacket(sp, PowerIndex.SKILL_1, TOGGLE_COOLDOWN);
-                // temporary feedback so you can see the toggle works; move to a lang key later
+                // temporary feedback so I can see the toggle works; move to a lang key later
                 sp.displayClientMessage(
                         Component.literal("Brainstorm spread: " + (BrainstormSpread ? "ON" : "OFF")), true);
             }
         }
     }
 
-    // Spreads brain storm on melee and on every projectile except snowballs (arrows, eggs, tridents, knives and most other stuff that I am prob forgetting about). Only gives the first level of hemolysis and doesnot refresh the effect timer.
-
     public void trySpreadBrainstorm(LivingEntity victim, DamageSource source) {
         if (self.level().isClientSide() || victim.is(self)) {
+            return;
+        }
+        if (ModEffects.BRAINSTORM_VIRUS == null) {
+            debug("BRAINSTORM_VIRUS is null, the effect isn't registered");
             return;
         }
         if (!BrainstormSpread) {
@@ -128,7 +127,7 @@ public class PowersBrainstorm extends NewDashPreset {
         return false;
     }
 
- 
+
 
     private static final int SPREAD_COOLDOWN = 100;
     private static final int MAX_STRANDS = 3;
@@ -152,7 +151,7 @@ public class PowersBrainstorm extends NewDashPreset {
 
         strands.add(new BrainstormStrand(start, heading));
         while (strands.size() > MAX_STRANDS) {
-            strands.remove(0).fizzle(sl); // If anyone is using this code as info for a stand, this if for getting rid of the oldest virus strand / it disappears
+            strands.remove(0).fizzle(sl); // the oldest one disappears
         }
 
         // placeholder sound, swap later
@@ -179,6 +178,7 @@ public class PowersBrainstorm extends NewDashPreset {
             tickStrands();
         }
     }
+
 
 
     @Override
